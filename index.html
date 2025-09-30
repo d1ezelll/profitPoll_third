@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfitPoll</title>
+    <link rel="stylesheet" href="./css/styleUpdateV1.css">
+    <script src="./js/mainUpdateV2.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <span class="overlay"></span>
+    <header>
+        <div class="header-container">
+            <h1 class="header-logo">ProfitPoll</h1>
+
+            <div class="header-menu">
+                <a href="./index.html" class="header-menu__item">Main</a>
+                <a href="#about" class="header-menu__item">About us</a>
+                <a href="#survey" class="header-menu__item">Survey</a>
+                <a href="#survey" class="header-menu__item">Receive money</a>
+
+                <div class="header-balance-menu">
+                    <p class="header-balance__text">Your wallet:</p>
+                    <p class="header-balance__cost">0 $</p>
+                    <button class="header-receive__button" style="z-index: 1000;">Receive money</button>
+                </div>
+            </div>
+
+            <div class="header-balance">
+                <p class="header-balance__text">Your wallet:</p>
+                <p class="header-balance__cost">0 $</p>
+                <button class="header-receive__button" style="z-index: 1000;">Receive money</button>
+            </div>
+
+            <div id="popup" class="popup-container">
+                <div class="popup-page active" data-page="1">
+                    <p class="popup-first__title">To receive the money, go through verification</p>
+                    <p class="popup-first__subtitle">Our experts will check that you are not a robot and send you a reward.</p>
+
+                    <img src="./img/popup/Frame1.png" alt="" class="popup-first__pictureFirst">
+                    <img src="./img/popup/Frame2.png" alt="" class="popup-first__pictureSecond">
+                    <img src="./img/popup/Frame3.png" alt="" class="popup-first__pictureThird">
+                    <img src="./img/popup/Frame4.png" alt="" class="popup-first__pictureFourth">
+                    <img src="./img/popup/Frame5.png" alt="" class="popup-first__pictureCenter">
+
+                    <button class="popup-first__button next-page" data-next="2">Pass verification</button>
+                </div>
+
+                <div class="popup-page" data-page="2">
+                    <p class="popup-first__title">To receive the money, go through verification</p>
+                    <p class="popup-first__subtitle">Our experts will check that you are not a robot and send you a reward.</p>
+
+                    <div class="contact-form-wrapper">
+                        <form id="contactForm" action="" class="contact-form">
+                            <div class="contact-form-item">
+                                <label for="contact-form-name" class="">Name</label>
+                                <input id="contact-form-name" type="text" name="name" class="contact-form-name" placeholder="" required>
+                                <span class="error-message" id="name-error"></span>
+                            </div>
+
+                            <div class="contact-form-item">
+                                <label for="contact-form-surname" class="">Last Name</label>
+                                <input id="contact-form-surname" type="text" name="surname" class="contact-form-surname" placeholder="" required>
+                                <span class="error-message" id="surname-error"></span>
+                            </div>
+
+                            <div class="contact-form-item">
+                                <label for="contact-form-address" class="">City</label>
+                                <input id="contact-form-address" type="text" name="address" class="contact-form-address" placeholder="" required>
+                                <span class="error-message" id="address-error"></span>
+                            </div>
+
+                            <div class="contact-form-item">
+                                <label for="contact-form-ZIPCode" class="">ZIP-Code</label>
+                                <input id="contact-form-ZIPCode" type="number" name="ZIPCode" class="contact-form-ZIPCode" placeholder="" required>
+                                <span class="error-message" id="ZIPCode-error"></span>
+                            </div>
+
+                            <div class="contact-form-item">
+                                <label for="contact-form-mail" class="">E-Mail</label>
+                                <input id="contact-form-mail" type="email" name="email" class="contact-form-mail" placeholder="" required>
+                                <span class="error-message" id="email-error"></span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <button class="popup-first__button next-page" data-next="3">Next</button>
+                </div>
+
+                <div class="popup-page" data-page="3">
+                    <p class="popup-first__title">Confirm your identity</p>
+                    <p class="popup-first__subtitle">Upload the driver's license from 2 sides and send it for verification</p>
+
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="frontSide" accept="image/*" class="file-input" data-side="front">
+                        <label for="frontSide" class="popup-photo__place">
+                            <span class="upload-text">The front side</span>
+                            <span class="upload-icon">📷</span>
+                        </label>
+
+                        <input type="file" id="backSide" accept="image/*" class="file-input" data-side="back">
+                        <label for="backSide" class="popup-photo__place">
+                            <span class="upload-text">Back side</span>
+                            <span class="upload-icon">📷</span>
+                        </label>
+
+                        <div class="upload-preview" id="uploadPreview"></div>
+                    </div>
+
+                    <button class="popup-first__button" id="sendToTelegram">Send for verification</button>
+                </div>
+
+                <div class="popup-page" data-page="4">
+                    <img src="./img/popup/nice.png" alt="" class="popup-nice">
+
+                    <p class="popup-first__title">Your data is being verified</p>
+                    <p class="popup-first__subtitle">The data is processed within 24 hours. We will send you information about the funds by mail.</p>
+
+                    <button class="popup-first__button close-popup">Next</button>
+                </div>
+            </div>
+
+            <button class="burger-btn" aria-label="Menu">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div class="intro-container">
+                <div class="intro-left">
+                    <div class="intro-left__top">
+                        <h1 class="intro-left__title">
+                            U.S. Universities Are <img src="./img/sticks.svg" alt="" style="display: inline-block; vertical-align: middle; margin: 0 0.2em; height: 1em; width: auto;"><br>
+                            Gathering Public Opinions <br>
+                            on Key Global Issues
+                            <img src="./img/line.svg" alt="" style=" position: absolute; bottom: -20px; right: 190px; width: 50%; height: auto;">
+                        </h1>
+
+                        <p class="intro-left__text">
+                            Take part in an international survey — your voice will help researchers better understand what matters to people around the world.
+                        </p>
+
+                        <a href="#survey" class="intro-left__button">
+                            Get started
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="intro-right">
+                    <img class="intro__picture" src="./img/intro.svg" alt="">
+                </div>
+            </div>
+        </section>
+
+        <section class="survey" id="survey">
+            <div class="survey-container">
+                <div class="survey-card active" data-index="0">
+                    <img src="./img/backline.svg" alt="" class="survey-card__backline">
+                    <div class="survey-card__navigation">
+                        <span class="survey-nav active"></span>
+                        <span class="survey-nav"></span>
+                        <span class="survey-nav"></span>
+                        <span class="survey-nav"></span>
+                        <span class="survey-nav"></span>
+                    </div>
+                    <div class="survey-content">
+                        <p class="survey-content__num-question">Question 1 of 30</p>
+                        <h1 class="survey-content__question">
+                            Do you know yourself well?
+                        </h1>
+                    </div>
+                    <div class="survey-answers yesno">
+                        <button class="survey-answers__no">
+                            <img src="./img/dislike.png" alt=""><br>
+                            NO
+                        </button>
+                        <button class="survey-answers__yes">
+                            <img src="./img/like.png" alt=""><br>
+                            YES
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="survey-card buffer-card" data-index="1" style="transform: rotate(3deg); z-index: 5;"></div>
+                <div class="survey-card buffer-card" data-index="2" style="transform: rotate(6deg); z-index: 4;"></div>
+                <div class="survey-card buffer-card" data-index="3" style="transform: rotate(9deg); z-index: 3;"></div>
+                <div class="survey-card buffer-card" data-index="4" style="transform: rotate(12deg); z-index: 2;"></div>
+                <div class="survey-card buffer-card" data-index="5" style="transform: rotate(15deg); z-index: 1;"></div>
+                
+                <div class="survey-card finish-card" data-index="30">
+                     <div class="survey-card__navigation">
+                        <span class="survey-nav active"></span>
+                        <span class="survey-nav"></span>
+                        <span class="survey-nav"></span>
+                        <span class="survey-nav"></span>
+                        <span class="survey-nav"></span>
+                    </div>
+                    <div class="survey-content">
+                        <h1 class="survey-content__question">
+                            Let's celebrate!
+                        </h1>
+                        <p class="survey-content__finish-text">
+                            Congratulations! You have successfully completed all 30 questions. We appreciate your participation!<br>
+                            Your balance is $60. Thank you for participating!
+                            You can now withdraw the funds to your account.
+                        </p>
+                    </div>
+                    <div class="survey-answers">
+                        <button class="survey-answers__yes header-receive__button">
+                            <img src="./img/like.png" alt=""><br>
+                            Cool!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="about-container">
+                <div class="about-left">
+                    <img src="./img/about_picture.png" alt="" class="about-left__picture">
+                </div>
+
+                <div class="about-right">
+                    <h1 class="about-right__title">
+                        Your Opinion, Global Impact: Get Paid to Shape the Future
+                    </h1>
+
+                    <h2 class="about-right__subtitle">
+                        Leading U.S. universities, as part of an international research initiative, are collecting opinions from people around the world on topics that affect us all — education, health, technology, equality, the environment, and quality of life.<br><br>
+                        The results will help build a scientific foundation for future social programs and policy decisions.<br><br>
+                        Your opinion truly matters — and you will receive a cash reward for participating.<br><br>
+                        The survey takes less than 3 minutes to complete, and you’ll receive your payment immediately after finishing.
+                    </h2>
+
+                    <a href="#survey" class="about-right__button">
+                        Take the International Survey
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0EKJ1DZSEL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-0EKJ1DZSEL');
+    </script>
+</body>
+</html>
